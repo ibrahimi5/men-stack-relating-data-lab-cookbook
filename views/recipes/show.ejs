@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= recipe.name %> recipe</title>
+</head>
+<body>
+   <h1><%= recipe.owner.username %>'s <%= recipe.name %> recipe</h1>
+   <% if (recipe.owner._id.equals(user._id)) { %>
+        <p>This is your recipe!</p>
+    <% } else {  %>
+        <p>Someone else posted this lovely recipe!</p>
+    <% } %>
+   <h2>Instructions</h2>
+   <p><%= recipe.instructions %> </p>
+   <button><a href="/recipes/<%= recipe._id %>/edit">Edit recipe</a></button> 
+   <form action="/recipes/<%= recipe._id %>?_method=DELETE" method="POST">
+        <button>Delete recipe</button>
+    </form>
+    <a href="/recipes">Back to recipes</a>
+    <a href="/">Back to home page</a>
+
+</body>
+</html>

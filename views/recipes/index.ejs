@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes</title>
+</head>
+<body>
+    
+    <h1>All recipes</h1>
+    <ul>
+        <% recipes.forEach((recipe) => { %>
+            <li>
+                <a href="/recipes/<%= recipe._id %>"><%= recipe.name %></a>
+            </li>
+        <% }) %>
+    </ul>
+    <a href="/recipes/new">Add Recipe</a>
+    <a href="/">Back to home page</a>
+
+</body>
+</html>
